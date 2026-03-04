@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+        1. THE BRIGHT HOSPITAL BACKGROUND
+           ========================================= */
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: url('/static/images/bg-1.jpg') no-repeat center center fixed !important;
+            background-size: cover !important;
+            position: relative;
+            /* CRITICAL FOR LEFT ALIGNMENT */
+        }
+        /* =========================================
+           2. STRICT LEFT ALIGNMENT CONTAINER
+           ========================================= */
+        
+        .portal-container {
+            background: rgba(10, 15, 30, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 350px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+        }
+        
+        .portal-title {
+            color: #f59e0b;
+            /* Admin Security Gold Glow */
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .admin-badge {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+            line-height: 1.6;
+        }
+        /* =========================================
+           3. PREMIUM DARK BUTTONS (FULLY WIRED)
+           ========================================= */
+        
+        .dashboard-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .dash-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: #ffffff !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        /* Slide out and glow on hover */
+        
+        .dash-btn:hover {
+            transform: translateX(10px);
+            background: rgba(30, 41, 59, 0.95);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+        
+        .btn-docs {
+            border-left: 5px solid #10b981;
+        }
+        /* Emerald Green */
+        
+        .btn-docs:hover {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+        
+        .btn-acc {
+            border-left: 5px solid #8b5cf6;
+        }
+        /* Purple */
+        
+        .btn-acc:hover {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+        }
+        
+        .btn-pat {
+            border-left: 5px solid #3b82f6;
+        }
+        /* Blue */
+        
+        .btn-pat:hover {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="portal-container">
+        <h2 class="portal-title">ADMIN CONTROL</h2>
+        <div class="admin-badge">
+            Authorization: <strong style="color: #f59e0b;">System Level 1</strong><br> Status: <span style="color: #10b981;">Online & Secure</span>
+        </div>
+        <div class="dashboard-menu">
+            <a href="/admin-dashboard/assign-doctors" class="dash-btn btn-docs">Assign Doctors</a>
+            <a href="/admin-dashboard/accuracy-metrics" class="dash-btn btn-acc">Accuracy Detection</a>
+            <a href="/admin-dashboard/patient-database" class="dash-btn btn-pat">Patient Details</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Inbox - Patient Enquiries</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        /* The Rules & Regulations Box */
+        
+        .rules-box {
+            background: rgba(220, 38, 38, 0.1);
+            border-left: 5px solid #ef4444;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .rules-box h3 {
+            color: #f87171;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .rules-box ul {
+            padding-left: 20px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        /* Message Cards */
+        
+        .message-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .patient-id {
+            color: #38bdf8;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .timestamp {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        .message-body {
+            color: #f1f5f9;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <a href="/doctor-login/doctor-dashboard" style="color: #38bdf8; text-decoration: none; font-weight: 600;">← Back to Dashboard</a>
+
+        <h1 style="margin-top: 20px;">Patient Communications Portal</h1>
+
+        <div class="rules-box">
+            <h3>⚠️ Clinical Communication Guidelines & Regulations</h3>
+            <ul>
+                <li><strong>HIPAA Compliance:</strong> Do not share, export, or transmit patient queries outside this secure, encrypted portal.</li>
+                <li><strong>Response SLA:</strong> All non-emergency clinical enquiries must be reviewed and responded to within 24-48 hours.</li>
+                <li><strong>Medical Emergencies:</strong> If a patient describes acute, life-threatening symptoms, immediately flag the account and trigger emergency medical services (EMS).</li>
+                <li><strong>Professional Protocol:</strong> Maintain objective, clinical language. Do not provide definitive diagnoses via text without verifying alongside the AI X-Ray/MRI analysis engine.</li>
+            </ul>
+        </div>
+
+        <h2>Recent Enquiries</h2>
+
+        {% if enquiries %} {% for eq in enquiries %}
+        <div class="message-card">
+            <div class="message-header">
+                <span class="patient-id">Patient ID: {{ eq[0] }}</span>
+                <span class="timestamp">Submitted: {{ eq[2] }} | Status: <span style="color: #fbbf24;">{{ eq[3] }}</span></span>
+            </div>
+            <div class="message-body">
+                "{{ eq[1] }}"
+            </div>
+        </div>
+        {% endfor %} {% else %}
+        <p style="color: #94a3b8; font-style: italic;">No new patient enquiries at this time.</p>
+        {% endif %}
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;600&display=swap');
+
+/* =========================================
+   1. PURE BRIGHT BACKGROUND 
+   ========================================= */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    /* Just your bright image, no dark shadows anywhere */
+    background-image: url('/static/images/bg-1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   2. LAYOUT
+   ========================================= */
+
+.overall {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 40px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card-img1,
+.card-img2 {
+    height: 70px;
+}
+
+.top-head {
+    font-size: 2.8rem;
+    text-align: center;
+    margin: 0 20px;
+    /* Clean dark blue text for the bright background */
+    color: #0f172a;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+}
+
+.ai-glow {
+    font-family: 'Orbitron', sans-serif;
+    color: #0284c7;
+    /* Professional hospital blue */
+}
+
+.medical-text {
+    color: #334155;
+}
+
+
+/* =========================================
+   3. CARD CONTAINER
+   ========================================= */
+
+.main-bg {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.main-content {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   4. BRIGHT FROSTED GLASS CARDS (Like your image)
+   ========================================= */
+
+.card2 {
+    width: 320px;
+    height: 420px;
+    /* Bright, semi-transparent white glass */
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    /* White borders to make it pop */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-top: 2px solid #ffffff;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card2:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================
+   5. ICONS & TEXT
+   ========================================= */
+
+.cards {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    /* Bright white circles */
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.card2:hover .cards {
+    transform: scale(1.05);
+}
+
+.card-img-top {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.card-title {
+    /* Dark text so you can read it on the bright glass */
+    color: #1e293b !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+    text-transform: capitalize;
+}

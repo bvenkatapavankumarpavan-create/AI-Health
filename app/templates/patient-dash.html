@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Exact same beautiful theme, just updated for real data */
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: url('/static/images/bg-1.jpg') no-repeat center center fixed !important;
+            background-size: cover !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .portal-container {
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .portal-title {
+            color: #10b981;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 2px 15px rgba(16, 185, 129, 0.4);
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .welcome-text {
+            color: #f8fafc;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+        
+        .vitals-bar {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px 30px;
+            margin-bottom: 30px;
+        }
+        
+        .vital-item {
+            text-align: center;
+        }
+        
+        .vital-label {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .vital-value {
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .dash-btn {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            color: #ffffff !important;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-align: left;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .btn-desc {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        
+        .dash-btn:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .btn-report:hover {
+            box-shadow: inset 5px 0 0 #00f2fe, 0 10px 20px rgba(0, 242, 254, 0.2);
+        }
+        
+        .btn-enq:hover {
+            box-shadow: inset 5px 0 0 #3b82f6, 0 10px 20px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-rx:hover {
+            box-shadow: inset 5px 0 0 #f59e0b, 0 10px 20px rgba(245, 158, 11, 0.2);
+        }
+        
+        .btn-appt:hover {
+            box-shadow: inset 5px 0 0 #8b5cf6, 0 10px 20px rgba(139, 92, 246, 0.2);
+        }
+        
+        .btn-bill:hover {
+            box-shadow: inset 5px 0 0 #10b981, 0 10px 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .btn-sync:hover {
+            box-shadow: inset 5px 0 0 #ec4899, 0 10px 20px rgba(236, 72, 153, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="portal-container">
+        <h2 class="portal-title">SECURE PATIENT PORTAL</h2>
+        <div class="welcome-text">Welcome back, <strong style="color: #00f2fe;">{{ session.get('PATIENT_NAME', 'Patient') }}</strong>. Your medical data is encrypted.</div>
+
+        <div class="vitals-bar">
+            <div class="vital-item">
+                <span class="vital-label">AI Scan Status</span>
+                <span class="vital-value" style="color: {{ scan_color }};">{{ scan_status }}</span>
+            </div>
+            <div class="vital-item">
+                <span class="vital-label">Registered Weight</span>
+                <span class="vital-value">{{ weight }}</span>
+            </div>
+            <div class="vital-item">
+                <span class="vital-label">Enquiries Sent</span>
+                <span class="vital-value" style="color: #3b82f6;">{{ msg_count }}</span>
+            </div>
+        </div>
+
+        <div class="menu-grid">
+            <a href="/patient-login/check-report" class="dash-btn btn-report">
+                <strong style="color: #00f2fe;">Diagnostic Reports</strong>
+                <span class="btn-desc">View your latest X-Ray/MRI imaging, AI heatmaps, and full clinical assessments.</span>
+            </a>
+            <a href="/patient-login/enquiries" class="dash-btn btn-enq">
+                <strong style="color: #3b82f6;">Secure Messaging</strong>
+                <span class="btn-desc">Send HIPAA-compliant messages or questions directly to your consulting physician.</span>
+            </a>
+            <a href="/patient-login/prescriptions" class="dash-btn btn-rx">
+                <strong style="color: #f59e0b;">Active Prescriptions</strong>
+                <span class="btn-desc">Manage medication refills, view dosage instructions, and check pharmacy status.</span>
+            </a>
+            <a href="/patient-login/billing" class="dash-btn btn-bill">
+                <strong style="color: #10b981;">Insurance & Billing</strong>
+                <span class="btn-desc">View transparent pricing, download itemized receipts, and check claim statuses.</span>
+            </a>
+            <a href="/patient-login/appointments" class="dash-btn btn-appt">
+                <strong style="color: #8b5cf6;">Appointments & Telehealth</strong>
+                <span class="btn-desc">Schedule follow-up visits or launch a secure telehealth video consultation.</span>
+            </a>
+            <a href="/patient-login/wearables" class="dash-btn btn-sync">
+                <strong style="color: #ec4899;">Wearable Device Sync</strong>
+                <span class="btn-desc">Connect Apple Health or FitBit to share live heart-rate and sleep data with your doctor.</span>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>
